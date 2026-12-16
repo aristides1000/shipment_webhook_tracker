@@ -15,7 +15,7 @@ RSpec.describe 'Shipment Webhook Tracker API', type: :request do
     stub_request(:post, 'https://api.dhl.mock/rates').to_timeout
 
     # Simulamos subida de etiqueta PDF/TXT a MinIO (S3)
-    stub_request(:put, %r{http://localhost:9000/shipping-labels/labels/.*})
+    stub_request(:put, %r{http://(localhost|minio):9000/shipping-labels/labels/.*})
       .to_return(status: 200, body: '')
   end
 
