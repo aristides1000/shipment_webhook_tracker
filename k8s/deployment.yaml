@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipment-webhook-tracker
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shipment-tracker
+  template:
+    metadata:
+      labels:
+        app: shipment-tracker
+    spec:
+      containers:
+        - name: rails-api
+          image: aristides1000/shipment_webhook_tracker:latest
+          ports:
+            - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              path: /up
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /up
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
