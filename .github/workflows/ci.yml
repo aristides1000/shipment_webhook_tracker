@@ -23,7 +23,7 @@ jobs:
       DATABASE_URL: postgres://postgres:password@localhost:5432/shipment_webhook_tracker_test
       REDIS_URL: redis://localhost:6379/0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
